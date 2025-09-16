@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Main page — My Favorite Places{% endblock %}
+{% block content %}
+
+<form action="{% url 'places:random_place' %}" method="post" style="margin-bottom:1rem;">
+  {% csrf_token %}
+  <button class="btn">Where to go today?</button>
+</form>
+
+{% if random_place %}
+  <h2>Today's place:</h2>
+  {% include 'includes/place_card.html' with place=random_place idx=0 show_full=False %}
+{% endif %}
+
+{% if places_preview %}
+  <h3>Recently added</h3>
+  <div class="grid">
+    {% for p in places_preview %}
+      {% include 'includes/place_card.html' with place=p idx=forloop.counter0 show_full=False %}
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% endblock %}

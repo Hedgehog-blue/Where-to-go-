@@ -1,0 +1,27 @@
+{% load static %}
+<article class="card">
+  <img src="{% static place.photo %}" alt="Place photo" />
+  <div class="card-body">
+    <h3 class="place-title">
+      <a href="{% url 'places:detail_place' place_id|default:0 %}">{{ place.name }}</a>
+    </h3>
+
+    <p class="muted">
+      Type: {{ place.kind }} ·
+      {% if place.location %}{{ place.location }}{% else %}<em>Secret place👀</em>{% endif %}
+    </p>
+
+    <p class="rating" aria-label="Rating">
+      {% for n in "12345" %}{% if forloop.counter <= place.rating %}★{% else %}☆{% endif %}{% endfor %}
+      <span class="muted">({{ place.rating }}/5)</span>
+    </p>
+
+    {% if show_full %}
+      <p>{{ place.description|linebreaksbr }}</p>
+    {% else %}
+      <p>{{ place.description|default:""|truncatewords:15 }}</p>
+    {% endif %}
+
+    <p class="muted">Created: {{ place.created }}</p>
+  </div>
+</article>
