@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Places — My Favorite Places{% endblock %}
+{% block content %}
+
+<section class="form-card">
+  <h2>Add a new place</h2>
+  <form action="{% url 'places:all_places' %}" method="post" novalidate>
+    {% csrf_token %}
+    <div class="field">
+      <label>Name*</label>
+      <input type="text" name="name" value="{{ form_values.name|default:'' }}" required />
+      {% if form_errors.name %}<p class="error">{{ form_errors.name }}</p>{% endif %}
+    </div>
+
+    <div class="field">
+      <label>Description</label>
+      <textarea name="description" rows="3">{{ form_values.description|default:'' }}</textarea>
+    </div>
+
+    <div class="field">
+      <label>Type</label>
+      <select name="kind">
+        <option value="food" {% if form_values.kind == 'food' %}selected{% endif %}>Restaurant / cafe</option>
+        <option value="walk" {% if form_values.kind == 'walk' %}selected{% endif %}>Walk</option>
+        <option value="fun"  {% if form_values.kind == 'fun'  %}selected{% endif %}>Fun</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Location (optional)</label>
+      <input type="text" name="location" value="{{ form_values.location|default:'' }}" placeholder="Kyiv, ..." />
+    </div>
+
+    <div class="field">
+      <label>Rating (1–5)*</label>
+      <input type="number" name="rating" min="1" max="5" step="1" value="{{ form_values.rating|default:'5' }}" required />
+      {% if form_errors.rating %}<p class="error">{{ form_errors.rating }}</p>{% endif %}
+    </div>
+
+    <button class="btn" type="submit">Save</button>
+  </form>
+</section>
+
+<h2 style="margin-top:2rem;">Your places</h2>
+<div class="grid">
+  {% for place_id, place in items %}
+    {% include 'includes/place_card.html' with place=place place_id=place_id show_full=False %}
+  {% empty %}
+    <p>No places yet. Add the first one!</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

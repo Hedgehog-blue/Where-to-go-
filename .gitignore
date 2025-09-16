@@ -11,3 +11,10 @@ db.sqlite3
 
 .idea/
 lab2_backup/
+
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+.idea/
+.vscode/

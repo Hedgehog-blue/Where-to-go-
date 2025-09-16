@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ place.name }} — Details{% endblock %}
+{% block content %}
+  {% include 'includes/place_card.html' with place=place place_id=place_id show_full=True %}
+  <p><a href="{% url 'places:all_places' %}">← Back to list</a></p>
+{% endblock %}
