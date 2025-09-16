@@ -1,0 +1,13 @@
+# venv
+.venv/
+# python cache
+__pycache__/
+*.py[cod]
+# database
+db.sqlite3
+# IDE
+.idea/
+.vscode/
+
+.idea/
+lab2_backup/
